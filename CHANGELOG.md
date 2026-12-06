@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Record completed window updates without replacing the buffer swap call.
+
 ## 0.2.0
 
 - Moved the Java packages and build group to `io.github.herdesiress.halftime`.

@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "io.github.herdesiress.halftime.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["SwapMixin", "FrameLimitMixin", "ParticleMixin", "EntityDistanceMixin"],
+  "client": ["DisplayMixin", "FrameLimitMixin", "ParticleMixin", "EntityDistanceMixin"],
   "injectors": { "defaultRequire": 0 }
 }

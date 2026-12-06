@@ -4,7 +4,7 @@ Halftime is a client-side Fabric mod by Misgiving. It measures frame times, reco
 
 ## Install
 
-Put `halftime-0.2.0.jar` in the mods folder for Minecraft 1.21.11 with Fabric Loader 0.20.1 or newer and Java 21 or newer. The same JAR targets Windows, macOS and Linux. Install Fabric API in the same instance. If your pack already includes Fabric API, use that copy.
+Put `halftime-0.2.1.jar` in the mods folder for Minecraft 1.21.11 with Fabric Loader 0.20.1 or newer and Java 21 or newer. The same JAR targets Windows, macOS and Linux. Install Fabric API in the same instance. If your pack already includes Fabric API, use that copy.
 
 Halftime starts in monitor mode. All capture and reporting runs locally in the mod. Controls use chat commands and the configuration file.
 
