@@ -1,0 +1,66 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.14.10'
+}
+
+version = '0.2.0'
+group = 'io.github.herdesiress.halftime'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.20.1'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand version: project.version
+    }
+}
+
+configurations {
+    smokeRuntime { transitive = false }
+}
+
+dependencies {
+    smokeRuntime 'net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11'
+}
+
+tasks.register('productionSmoke', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    dependsOn tasks.remapJar
+    mods.from(tasks.remapJar)
+    if (!providers.gradleProperty('smokeMods').isPresent()) mods.from(configurations.smokeRuntime)
+    if (providers.gradleProperty('smokeMods').isPresent()) {
+        mods.from(fileTree(providers.gradleProperty('smokeMods').get()) { include '*.jar' })
+    }
+    runDir.set(layout.projectDirectory.dir('run'))
+    javaLauncher.set(javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(providers.gradleProperty('smokeJava').getOrElse('21').toInteger())
+    })
+}
+
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+tasks.jar {
+    from('LICENSE')
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "halftime",
+  "version": "${version}",
+  "name": "Halftime",
+  "description": "Client-side frame pacing telemetry, local benchmarks and reversible pacing adjustments.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.github.herdesiress.halftime.minecraft.HalftimeClient"
+    ]
+  },
+  "mixins": [
+    "halftime.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "authors": [
+    "Misgiving"
+  ],
+  "license": "MIT",
+  "contact": {
+    "homepage": "https://github.com/herdesiress/halftime",
+    "sources": "https://github.com/herdesiress/halftime",
+    "issues": "https://github.com/herdesiress/halftime/issues"
+  }
+}
